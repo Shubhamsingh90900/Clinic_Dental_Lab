@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep business contact details in `src/lib/site.ts` and catalog/editorial lists in `src/lib/data.ts` so content changes stay centralized.
+- Use TanStack Router for the home and legal pages; the home uses section anchors as explicitly requested, preserving the framework router.
+- Keep the decorative R3F scene lazy-loaded behind ClientOnly; use local Lightformer lighting rather than runtime third-party HDR downloads to avoid blank scenes.
+- Keep inquiry submission client-only and explicitly simulated; no delivery or persistence is implied until a form service is connected.
