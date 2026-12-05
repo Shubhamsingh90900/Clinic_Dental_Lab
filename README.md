@@ -1,26 +1,32 @@
-# Screenshot To Spark
+﻿# Canine Dental Lab
 
-Implement exactly the screenshot and nothing else
+A React 19 JavaScript website built with Vite and TanStack Router. The production build is a static site with an `index.html` entry point, suitable for cPanel, Apache, or static hosting.
 
-This project was built with [Lovable](https://lovable.dev).
+## Requirements
 
-**Live app**: https://screenshot-to-spark-55726.lovable.app
+- Node.js 22 or newer
+- npm
 
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/34c8fca9-8744-490e-b5ce-b9df7bf12f7a).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Local development
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm ci
 npm run dev
 ```
+
+## Build and preview
+
+```sh
+npm run lint
+npm run build
+npm run preview
+```
+
+The production files are generated in `dist/`. For cPanel, upload the **contents** of `dist/` into `public_html/`, including `index.html` and `.htaccess`. Do not upload the parent `dist` folder itself. The Apache rewrite file sends page routes such as `/privacy-policy` back to the SPA entry point.
+
+## Project notes
+
+- Home and legal pages use TanStack Router; home navigation uses section anchors.
+- Business contact information lives in `src/lib/site.js`; catalog and editorial data live in `src/lib/data.js`.
+- The decorative 3D scene is lazy-loaded and has a static image fallback.
+- Inquiry submission is an explicitly simulated client-side interaction. It does not send or persist inquiries until a form service is connected.
