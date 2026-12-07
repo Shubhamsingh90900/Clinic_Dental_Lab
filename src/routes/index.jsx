@@ -1,14 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { Hero } from "@/components/sections/Hero";
-import { About, TrustStrip } from "@/components/sections/About";
+import { TrustStrip } from "@/components/sections/About";
 import { Services, WhyChooseUs } from "@/components/sections/Services";
-import { Products } from "@/components/sections/Products";
-import { Gallery } from "@/components/sections/Gallery";
 import { Testimonials } from "@/components/sections/Testimonials";
-import { Contact } from "@/components/sections/Contact";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -52,20 +46,15 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      <Navbar />
+      
       <main>
         <Hero />
         <TrustStrip />
-        <About />
         <Services />
-        <Products />
         <WhyChooseUs />
-        <Gallery />
         <Testimonials />
-        <Contact />
       </main>
-      <Footer />
-      <WhatsAppButton />
+      
     </>
   );
 }

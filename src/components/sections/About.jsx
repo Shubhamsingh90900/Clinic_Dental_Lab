@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import {
   Check,
   ArrowUpRight,
@@ -8,24 +9,25 @@ import {
   Truck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { labImage } from "@/lib/data";
+import AboutImg from "@/assets/About.jpeg";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+
 export function TrustStrip() {
   return (
     <div className="border-b border-border bg-card">
-      <div className="container-site grid grid-cols-2 gap-y-6 py-7 md:grid-cols-4">
+      <div className=" font-bold grid grid-cols-2 gap-y-6 py-7 md:grid-cols-4">
         {[
           [ScanLine, "Scanner compatible"],
           [ShieldCheck, "Quality tested"],
-          [BadgeCheck, "Hygiene certified"],
+          [BadgeCheck, "ISO Certified"],
           [Truck, "Pan-India delivery"],
         ].map(([Icon, text]) => {
           const I = Icon;
           return (
             <div
               key={String(text)}
-              className="flex items-center justify-center gap-3 text-[11px] font-medium text-muted-foreground"
+              className="flex items-center justify-center gap-3 text-[11px] font-bold text-muted-foreground"
             >
               <I className="size-5 text-deep" />
               {String(text)}
@@ -36,6 +38,7 @@ export function TrustStrip() {
     </div>
   );
 }
+
 export function About() {
   const reduced = useReducedMotion();
   return (
@@ -43,7 +46,7 @@ export function About() {
       <div className="container-site grid items-center gap-14 md:grid-cols-2">
         <div className="relative">
           <img
-            src={labImage}
+            src={AboutImg}
             alt="Dental technician precisely finishing a zirconia crown"
             loading="lazy"
             className="photo-panel"
@@ -104,29 +107,11 @@ export function About() {
               </p>
             ))}
           </div>
-          <div className="mt-7 flex gap-8 border-t border-border pt-6">
-            {[
-              [2000, "+", "Clinic partners"],
-              [98, "%", "Repeat clients"],
-              [48, " hr", "Dispatch target"],
-            ].map(([v, suffix, l]) => (
-              <motion.div
-                key={String(l)}
-                initial={reduced ? false : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-              >
-                <p className="text-xl font-bold text-deep">
-                  <AnimatedCounter value={Number(v)} suffix={String(suffix)} />
-                </p>
-                <p className="mt-1 text-[10px] text-muted-foreground">{l}</p>
-              </motion.div>
-            ))}
-          </div>
+
           <Button asChild variant="link" className="mt-5 px-0 text-deep">
-            <a href="#contact">
+            <Link to="/contact">
               Let’s build a partnership <ArrowUpRight />
-            </a>
+            </Link>
           </Button>
         </div>
       </div>

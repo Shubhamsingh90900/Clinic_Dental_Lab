@@ -196,9 +196,6 @@ export function Contact() {
                       </>
                     )}
                   </Button>
-                  <p className="text-[10px] text-muted-foreground">
-                    Demo form · No information is sent or stored.
-                  </p>
                 </div>
               </form>
             )}
@@ -234,16 +231,14 @@ export function Contact() {
             </div>
             <div className="mt-7 overflow-hidden rounded-xl border border-border">
               <iframe
-                title="Placeholder map of India — lab location to be confirmed"
-                src="https://maps.google.com/maps?q=India&t=&z=4&ie=UTF8&iwloc=&output=embed"
+                title="Lab location in Ansal Sushant City, Panipat"
+                src="https://maps.google.com/maps?q=Flat%20No.%203411%2C%201st%20Floor%2C%20G-Block%2C%20Ansal%20Sushant%20City%2C%20Panipat%2C%20Haryana%2C%20India&t=&z=17&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="190"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
               />
-              <p className="bg-secondary px-3 py-2 text-[10px] text-muted-foreground">
-                Placeholder location · Exact lab address to be confirmed.
-              </p>
             </div>
           </div>
         </div>

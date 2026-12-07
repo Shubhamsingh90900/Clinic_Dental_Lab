@@ -1,32 +1,35 @@
 import { useState } from "react";
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
+
 export function Brand() {
   return (
-    <span className="flex items-center gap-2.5">
+    <span className="flex items-center gap-1.5">
       <img
-        src="/Logo.jpeg"
+        src="Logo.jpeg"
         alt="Canine Dental Lab logo"
         width={44}
         height={44}
-        className="size-10 object-contain sm:size-11"
+        className="size-10 shrink-0 object-contain mix-blend-multiply sm:size-16"
       />
-      <span className="text-[17px] font-bold leading-tight">
-        Canine
-        <span className="block text-[10px] font-medium uppercase tracking-[2px] text-deep">
+
+      <span className="flex flex-col leading-none">
+        <span className="text-[18px] font-extrabold tracking-tight text-foreground sm:text-[20px]">
+          Canine
+        </span>
+        <span className="mt-1 text-[10px] font-bold uppercase tracking-[2px] text-deep sm:text-[11px]">
           Dental Lab
         </span>
       </span>
     </span>
   );
 }
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
-  const location = useLocation();
-  const anchor = (name) =>
-    `${location.pathname === "/" ? "" : "/"}#${name.toLowerCase()}`;
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-card/95 backdrop-blur-xl">
       <div className="container-site flex h-[82px] items-center justify-between gap-5">
@@ -35,17 +38,22 @@ export function Navbar() {
         </Link>
 
         <nav
-          className="hidden items-center gap-7 lg:flex"
           aria-label="Main navigation"
+          className="hidden items-center gap-1.5 rounded-full border border-sky-200/80 bg-slate-50/90 p-1.5 shadow-2xs lg:flex"
         >
           {site.nav.map((n) => (
-            <a
-              key={n}
-              href={anchor(n)}
-              className="text-xs font-medium text-muted-foreground transition-colors hover:text-deep"
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
+              className="rounded-full px-4 py-2 text-[14px] font-medium text-slate-700 transition-all duration-200 hover:!bg-sky-100 hover:!text-sky-950"
+              activeProps={{
+                className:
+                  "rounded-full !bg-sky-100/90 px-4 py-2 text-[14px] font-semibold !text-sky-950 shadow-2xs",
+              }}
             >
-              {n}
-            </a>
+              {n.label}
+            </Link>
           ))}
         </nav>
 
@@ -53,11 +61,11 @@ export function Navbar() {
           <Button
             asChild
             variant="quote"
-            className="hidden h-10 px-5 text-xs sm:inline-flex"
+            className="hidden h-10 rounded-full px-5 text-xs sm:inline-flex"
           >
-            <a href={anchor("Contact")}>
+            <Link to="/contact">
               Request Quote <ArrowUpRight />
-            </a>
+            </Link>
           </Button>
           <Button
             variant="ghost"
@@ -75,17 +83,22 @@ export function Navbar() {
       {open && (
         <nav
           aria-label="Mobile navigation"
-          className="container-site flex flex-col gap-1 pb-5 lg:hidden"
+          className="container-site flex flex-col gap-1.5 pb-5 lg:hidden"
         >
           {site.nav.map((n) => (
-            <a
-              key={n}
-              href={anchor(n)}
+            <Link
+              key={n.to}
+              to={n.to}
+              activeOptions={{ exact: n.to === "/" }}
               onClick={() => setOpen(false)}
-              className="rounded-lg px-3 py-3 text-sm hover:bg-secondary"
+              className="rounded-full px-4 py-2.5 text-[15px] text-slate-700 transition-colors hover:!bg-sky-100 hover:!text-sky-950"
+              activeProps={{
+                className:
+                  "rounded-full !bg-sky-100/90 px-4 py-2.5 text-[15px] font-semibold !text-sky-950",
+              }}
             >
-              {n}
-            </a>
+              {n.label}
+            </Link>
           ))}
         </nav>
       )}
