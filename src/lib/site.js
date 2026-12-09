@@ -17,6 +17,7 @@ export const site = {
     { label: "Gallery", to: "/gallery" },
     { label: "Reviews", to: "/reviews" },
     { label: "Contact", to: "/contact" },
+    { label: "Doctor Portal", to: "/doctor-portal" },
   ],
 };
 

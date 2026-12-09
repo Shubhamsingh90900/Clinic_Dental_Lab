@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { X, ArrowLeft, ArrowRight, Expand } from "lucide-react";
 import { gallery } from "@/lib/galleryData";
@@ -77,17 +76,14 @@ export function Gallery() {
               aria-label="Previous image"
               onClick={() =>
                 setSelected(
-                  ((selected ?? 0) + gallery.length - 1) % gallery.length
+                  ((selected ?? 0) + gallery.length - 1) % gallery.length,
                 )
               }
             >
               <ArrowLeft />
             </Button>
 
-            <Button
-              variant="clinical"
-              onClick={() => setSelected(null)}
-            >
+            <Button variant="clinical" onClick={() => setSelected(null)}>
               <X /> Close
             </Button>
 
@@ -95,9 +91,7 @@ export function Gallery() {
               variant="clinical"
               aria-label="Next image"
               onClick={() =>
-                setSelected(
-                  ((selected ?? 0) + 1) % gallery.length
-                )
+                setSelected(((selected ?? 0) + 1) % gallery.length)
               }
             >
               <ArrowRight />

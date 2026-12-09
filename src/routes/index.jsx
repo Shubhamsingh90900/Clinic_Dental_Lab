@@ -46,7 +46,6 @@ export const Route = createFileRoute("/")({
 function Index() {
   return (
     <>
-      
       <main>
         <Hero />
         <TrustStrip />
@@ -54,7 +53,6 @@ function Index() {
         <WhyChooseUs />
         <Testimonials />
       </main>
-      
     </>
   );
 }

@@ -17,7 +17,8 @@ import p12 from "@/assets/Products/Zirconia_Monolith(lvoclar).png";
 import p13 from "@/assets/Products/cast-parcel.webp";
 import p14 from "@/assets/Products/Retainer.jpg";
 import C1 from "@/assets/ClientPic/Client1.jpeg";
-import C2 from "@/assets/ClientPic/Dummy.jpg";
+import C2 from "@/assets/ClientPic/Client2.jpeg";
+import C3 from "@/assets/ClientPic/Dummy.jpg";
 
 /* =========================
    SERVICES
@@ -225,18 +226,18 @@ export const testimonials = [
       "Excellent experience working with this dental laboratory. The technician is extremely polite, humble, cooperative, and professional in his approach. His willingness to listen, discuss cases, and suggest appropriate solutions reflects his experience and technical expertise. It's always a pleasure working with someone who combines technical knowledge with such a positive attitude and dedication to quality.",
   },
   {
-    name: "Dr. Rahul Mehta",
-    clinic: "Mehta Dental Care, Mumbai",
-    initials: "RM",
+    name: "Dr.Rohit Attri ",
+    clinic: "Oral and maxillofacial surgery, Sonipat",
+    initials: "RA",
     image: C2,
     quote:
-      "From crowns to implant prosthetics, we can consolidate our lab requirements with one reliable team. Case coordination is straightforward.",
+      "Very beautiful work done for full mouth implant supported rehabilitation.",
   },
   {
     name: "Dr. Neha Kapoor",
     clinic: "Pearl Dental Studio, Bengaluru",
     initials: "NK",
-    image: C2,
+    image: C3,
     quote:
       "Clear timelines, thoughtful technical support and dependable quality. Canine Dental Lab has become a valuable extension of our practice.",
   },

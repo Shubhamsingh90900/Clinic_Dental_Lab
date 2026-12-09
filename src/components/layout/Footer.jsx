@@ -55,12 +55,16 @@ export function Footer() {
           <div className="space-y-3 text-xs text-muted-foreground">
             <p>{site.phone}</p>
             <p>
-              <span className="font-medium text-foreground">Technical Help:</span>{" "}
+              <span className="font-medium text-foreground">
+                Technical Help:
+              </span>{" "}
               {site.technicalHelp}
             </p>
             <p>{site.email}</p>
-            <p><span className="font-medium text-foreground">Address:</span>{" "}
-              {site.address}</p>
+            <p>
+              <span className="font-medium text-foreground">Address:</span>{" "}
+              {site.address}
+            </p>
           </div>
         </div>
 
